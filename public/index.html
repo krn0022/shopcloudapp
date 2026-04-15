@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopCloud — Product Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Shop<strong>Cloud</strong></span>
+      </div>
+      <div class="header-meta">
+        <span class="badge" id="statusBadge">
+          <span class="dot"></span> Connecting…
+        </span>
+        <span class="product-count" id="productCountBadge">0 products</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">Product<br/><em>Inventory</em></h1>
+      <p class="hero-sub">Cloud-native · Node.js · MongoDB · Kubernetes</p>
+    </div>
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search products…" />
+      </div>
+      <button class="btn btn-primary" id="openModalBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        Add Product
+      </button>
+      <button class="btn btn-ghost" id="seedBtn" title="Load sample data">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        Seed
+      </button>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Products Grid -->
+  <main class="main">
+    <div id="loader" class="loader-wrap">
+      <div class="spinner"></div>
+      <p>Loading products…</p>
+    </div>
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">📦</div>
+      <h3>No products yet</h3>
+      <p>Add your first product or seed sample data.</p>
+    </div>
+    <div id="productGrid" class="product-grid"></div>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Product</h2>
+        <button class="modal-close" id="closeModalBtn">✕</button>
+      </div>
+      <form id="productForm" class="product-form">
+        <input type="hidden" id="editProductId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pName">Product Name *</label>
+            <input type="text" id="pName" placeholder="e.g. Wireless Headphones" required />
+          </div>
+          <div class="form-group">
+            <label for="pCategory">Category</label>
+            <input type="text" id="pCategory" placeholder="e.g. Electronics" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pPrice">Price (₹) *</label>
+            <input type="number" id="pPrice" min="0" step="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label for="pQuantity">Quantity *</label>
+            <input type="number" id="pQuantity" min="0" placeholder="0" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="pImage">Image URL</label>
+          <input type="url" id="pImage" placeholder="https://…" />
+        </div>
+        <div class="form-group">
+          <label for="pDesc">Description</label>
+          <textarea id="pDesc" rows="3" placeholder="Brief product description…"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Add Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete confirm modal -->
+  <div id="deleteModal" class="modal-overlay hidden">
+    <div class="modal modal--sm">
+      <div class="modal-header">
+        <h2>Delete Product?</h2>
+        <button class="modal-close" id="closeDeleteBtn">✕</button>
+      </div>
+      <p class="delete-msg">This action cannot be undone.</p>
+      <div class="form-actions">
+        <button class="btn btn-ghost" id="cancelDeleteBtn">Cancel</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
